@@ -1,0 +1,4 @@
+7 bundled assets match source exactly. No native libraries.
+All six launcher images match the original pixels.
+Compressed payload in bytes {'dex': 7462, 'images': 295091, 'web code': 38039, 'metadata and resources': 7043}
+ZIP and other overhead including APK signing block 10046

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ND ICT HUB</string>
+    <string name="webview_retry">ND ICT HUB could not open the offline workspace. Check Android System WebView and tap to retry.</string>
+</resources>

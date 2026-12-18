@@ -1,0 +1,43 @@
+apk summary
+com.ndicthub.app	2	1.1.0
+apk file-size
+357681
+manifest min-sdk
+21
+manifest target-sdk
+34
+manifest debuggable
+false
+manifest permissions
+dex list
+classes.dex
+files list
+/
+/META-INF/
+/META-INF/MANIFEST.MF
+/META-INF/NDHUB.RSA
+/META-INF/NDHUB.SF
+/resources.arsc
+/res/
+/res/yn.png
+/res/o-.png
+/res/RJ.png
+/res/FS.png
+/res/CH.png
+/res/BW.xml
+/res/9w.png
+/res/4j.xml
+/AndroidManifest.xml
+/assets/
+/assets/www/
+/assets/www/js/
+/assets/www/js/runner.js
+/assets/www/js/i18n.js
+/assets/www/js/engines.js
+/assets/www/js/app.js
+/assets/www/index.html
+/assets/www/css/
+/assets/www/css/style.css
+/assets/www/assets/
+/assets/www/assets/founder.jpg
+/classes.dex

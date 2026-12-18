@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; worker-src 'self'; child-src 'self' about:; frame-src 'self' about:; form-action 'none'; base-uri 'none'" />
+  <title>ND ICT HUB</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Ambient Black & Dark Blue Background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+  </div>
+
+  <!-- 1. WELCOME / SPLASH SCREEN -->
+  <section id="welcome-screen" class="screen active">
+    <div class="welcome-card glass-panel">
+      <div class="avatar-halo-wrap">
+        <div class="avatar-ring"></div>
+        <img src="assets/founder.jpg" alt="ND ICT HUB" class="welcome-avatar" />
+      </div>
+      <div class="welcome-badge" data-i18n="welcomeBadge">Practical ICT Learning</div>
+      <h1 class="welcome-title">ND ICT HUB</h1>
+      <p class="welcome-subtitle" data-i18n="welcomeSubtitle">
+        Practice Python, HTML, CSS, PHP, Pascal and SQL on your phone.
+      </p>
+      <div class="welcome-loader-track">
+        <div id="welcome-loader-fill" class="welcome-loader-fill"></div>
+      </div>
+      <div class="welcome-status" data-i18n="welcomeLoading">Initializing Coding Labs...</div>
+    </div>
+  </section>
+
+  <!-- 2. MANDATORY USERNAME GATE -->
+  <section id="onboarding-screen" class="screen hidden">
+    <div class="onboarding-card glass-panel">
+      <div class="onboarding-top">
+        <div class="brand-mini">
+          <img src="assets/founder.jpg" alt="ND ICT HUB" class="brand-mini-img" />
+          <div>
+            <div class="brand-mini-title">ND ICT HUB</div>
+            <div class="brand-mini-sub" data-i18n="brandSub">Practical Coding Studio</div>
+          </div>
+        </div>
+        <div class="lang-toggle" id="onboard-lang-toggle" data-lang="en" role="button" tabindex="0">
+          <div class="lang-slider"></div>
+          <span class="lang-option active" data-val="en">EN</span>
+          <span class="lang-option" data-val="si">සිං</span>
+        </div>
+      </div>
+
+      <h2 class="onboarding-heading" data-i18n="onboardHeading">Welcome to ND ICT HUB</h2>
+      <p class="onboarding-desc" data-i18n="onboardDesc">
+        Enter your username below to personalize your practical coding workspace and continue.
+      </p>
+
+      <form id="username-form" novalidate>
+        <div class="input-group">
+          <label for="username-input" class="input-label" data-i18n="usernameLabel">Your Username (Required)</label>
+          <input
+            type="text"
+            id="username-input"
+            class="glass-input"
+            maxlength="28"
+            autocomplete="off"
+            placeholder="e.g. Kasun Perera"
+          />
+        </div>
+        <div id="username-error" class="error-msg"></div>
+        <button type="submit" class="btn-primary" data-i18n="enterAppBtn">Enter ND ICT HUB</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. MAIN APPLICATION SHELL -->
+  <section id="main-app" class="screen hidden">
+    <!-- Top Glass Header (Left: Image + ND ICT HUB, Right: Language Switcher + User) -->
+    <header class="app-header glass-panel">
+      <div class="header-left">
+        <div class="header-avatar-wrap">
+          <img src="assets/founder.jpg" alt="ND ICT HUB" class="header-avatar" />
+          <span class="header-online-dot"></span>
+        </div>
+        <div class="header-brand-text">
+          <span class="header-title">ND ICT HUB</span>
+          <span class="header-sub" data-i18n="brandSub">Practical Coding Studio</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-toggle" id="main-lang-toggle" data-lang="en" role="button" tabindex="0" aria-label="Switch Language">
+          <div class="lang-slider"></div>
+          <span class="lang-option active" data-val="en">EN</span>
+          <span class="lang-option" data-val="si">සිං</span>
+        </div>
+        <button type="button" id="edit-user-btn" class="user-pill-btn">
+          <span>&#9998;</span>
+          <span id="header-user-name" class="user-pill-name">User</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic Viewport -->
+    <main class="main-viewport">
+      <!-- HOME / DASHBOARD VIEW -->
+      <div id="view-home" class="view-pane active">
+        <!-- Time-Based Greeting Hero Card -->
+        <div id="greeting-hero" class="greeting-hero glass-card theme-morning">
+          <div class="greeting-text-col">
+            <div class="greeting-time-chip">
+              <span id="greeting-session-label">Morning Session</span>
+              <span>&bull;</span>
+              <span id="live-clock-text">--:--</span>
+            </div>
+            <h2 class="greeting-main" id="greeting-main-text">
+              Good Morning, <span class="greeting-username">Student</span>!
+            </h2>
+            <p class="greeting-sub" id="greeting-sub-text">
+              Fresh mind, clean code! Start your morning ICT practicals.
+            </p>
+          </div>
+          <div id="greeting-visual" class="greeting-visual"></div>
+        </div>
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <h3 class="section-title" data-i18n="labsSectionTitle">Practical Coding Labs</h3>
+          <span class="section-pill" data-i18n="labsSectionBadge">6 Offline Labs</span>
+        </div>
+
+        <!-- Six offline coding labs -->
+        <div class="labs-grid">
+          <div class="lab-card glass-card" data-open-lab="python">
+            <div class="lab-icon-box lab-python"><img class="lab-logo" src="assets/logos/python.svg" alt="" /></div>
+            <div class="lab-info">
+              <div class="lab-title-row">
+                <span class="lab-name" id="card-title-python">Python Lab</span>
+                <span class="lab-tag" id="card-tag-python">Python 3</span>
+              </div>
+              <div class="lab-desc" id="card-desc-python">
+                Variables, loops, functions, lists &amp; practical ICT scripts with console output.
+              </div>
+            </div>
+            <div class="lab-arrow">&#10095;</div>
+          </div>
+
+          <div class="lab-card glass-card" data-open-lab="html">
+            <div class="lab-icon-box lab-html"><img class="lab-logo" src="assets/logos/html.svg" alt="" /></div>
+            <div class="lab-info">
+              <div class="lab-title-row">
+                <span class="lab-name" id="card-title-html">HTML Lab</span>
+                <span class="lab-tag" id="card-tag-html">HTML5</span>
+              </div>
+              <div class="lab-desc" id="card-desc-html">
+                Write semantic HTML elements, tables &amp; forms with instant live preview.
+              </div>
+            </div>
+            <div class="lab-arrow">&#10095;</div>
+          </div>
+
+          <div class="lab-card glass-card" data-open-lab="css">
+            <div class="lab-icon-box lab-css"><img class="lab-logo" src="assets/logos/css.svg" alt="" /></div>
+            <div class="lab-info">
+              <div class="lab-title-row">
+                <span class="lab-name" id="card-title-css">CSS Lab</span>
+                <span class="lab-tag" id="card-tag-css">CSS3</span>
+              </div>
+              <div class="lab-desc" id="card-desc-css">
+                Design modern glassmorphism cards, flexbox layouts &amp; animations live.
+              </div>
+            </div>
+            <div class="lab-arrow">&#10095;</div>
+          </div>
+
+          <div class="lab-card glass-card" data-open-lab="php">
+            <div class="lab-icon-box lab-php"><img class="lab-logo" src="assets/logos/php.svg" alt="" /></div>
+            <div class="lab-info">
+              <div class="lab-title-row">
+                <span class="lab-name" id="card-title-php">PHP Lab</span>
+                <span class="lab-tag" id="card-tag-php">PHP 8</span>
+              </div>
+              <div class="lab-desc" id="card-desc-php">
+                Practice server-side variables, arrays, loops &amp; HTML generation.
+              </div>
+            </div>
+            <div class="lab-arrow">&#10095;</div>
+          </div>
+
+          <div class="lab-card glass-card" data-open-lab="pascal">
+            <div class="lab-icon-box lab-pascal"><img class="lab-logo" src="assets/logos/pascal.svg" alt="" /></div>
+            <div class="lab-info">
+              <div class="lab-title-row">
+                <span class="lab-name" id="card-title-pascal">Pascal Lab</span>
+                <span class="lab-tag" id="card-tag-pascal">O/L &amp; A/L</span>
+              </div>
+              <div class="lab-desc" id="card-desc-pascal">
+                Write &amp; run Free Pascal programs, procedures, loops &amp; conditions.
+              </div>
+            </div>
+            <div class="lab-arrow">&#10095;</div>
+          </div>
+
+          <div class="lab-card glass-card" data-open-lab="sql">
+            <div class="lab-icon-box lab-sql"><img class="lab-logo" src="assets/logos/sql.svg" alt="" /></div>
+            <div class="lab-info">
+              <div class="lab-title-row">
+                <span class="lab-name" id="card-title-sql">SQL Lab</span>
+                <span class="lab-tag" id="card-tag-sql">SQLite</span>
+              </div>
+              <div class="lab-desc" id="card-desc-sql">
+                Query student marks, join tables and build your own SQLite database.
+              </div>
+            </div>
+            <div class="lab-arrow">&#10095;</div>
+          </div>
+        </div>
+
+        <div class="tip-card glass-card">
+          <div class="tip-badge">i</div>
+          <div class="tip-text" data-i18n="tipText">
+            All six labs work offline. Your code is saved on this device.
+          </div>
+        </div>
+        <details class="credits">
+          <summary data-i18n="credits">Logos and credits</summary>
+          <p>Python and its logo are trademarks of the Python Software Foundation. ND ICT HUB is independent of the PSF and the projects listed here.</p>
+          <p>HTML5 badge by W3C (https://www.w3.org/html/logo/), CC BY 3.0, https://creativecommons.org/licenses/by/3.0/</p>
+          <p>CSS by Javi Aguilar and CSS-Next, CC0. Pascal uses the Free Pascal project logo.</p>
+          <p>PHP logo by Colin Viebrock (https://www.php.net/download-logos.php), CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/</p>
+          <p>SQL uses SQLite via sql.js (MIT) and the SQLite icon from Devicon (MIT). Original artwork is displayed without design changes.</p>
+        </details>
+      </div>
+
+      <!-- DEDICATED CODING LAB WORKSPACE (Switches dynamically per lab) -->
+      <div id="view-lab" class="view-pane hidden">
+        <div class="lab-top-bar glass-panel">
+          <button type="button" id="lab-back-btn" class="lab-back-btn">
+            <span>&#8592;</span>
+            <span data-i18n="backHome">Home</span>
+          </button>
+          <div class="lab-active-title">
+            <img id="lab-workspace-badge" class="lab-logo" src="assets/logos/python.svg" alt="" />
+            <span id="lab-workspace-name">Python Lab</span>
+          </div>
+          <button type="button" id="lab-run-btn" class="lab-run-btn">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1L11 6 2 11Z"/></svg>
+            <span data-i18n="runCode">Run</span>
+          </button>
+        </div>
+
+        <!-- Sample Presets -->
+        <div id="samples-bar" class="samples-bar"></div>
+
+        <!-- Subtabs (visible for CSS Lab: CSS / HTML) + Clear/Reset -->
+        <div class="subtabs-row">
+          <div id="css-subtabs" class="subtab-pills hidden">
+            <button type="button" class="subtab-btn active" data-css-tab="css">style.css</button>
+            <button type="button" class="subtab-btn" data-css-tab="html">index.html</button>
+          </div>
+          <div id="file-label-pill" class="lab-tag">main.py</div>
+          <div class="editor-tools-right">
+            <button type="button" id="lab-reset-btn" class="mini-tool-btn" data-i18n="resetCode">Reset</button>
+            <button type="button" id="lab-clear-btn" class="mini-tool-btn" data-i18n="clearCode">Clear</button>
+          </div>
+        </div>
+
+        <section id="sql-options" class="hidden">
+          <div class="sql-settings">
+            <label><input type="checkbox" id="sql-seed" checked /> <span data-i18n="sqlSeed">Sample tables</span></label>
+            <button type="button" id="sql-schema-btn" class="mini-tool-btn" aria-controls="sql-schema" aria-expanded="false" data-i18n="sqlSchema">View columns</button>
+          </div>
+          <div id="sql-schema" class="hidden">
+            <div><b>students</b> (id, name, class_id, marks)</div>
+            <div><b>classes</b> (id, name)</div>
+            <div>students.class_id → classes.id</div>
+          </div>
+          <div class="sql-note" data-i18n="sqlFresh">Each run starts with a fresh database. Your SQL code is saved.</div>
+        </section>
+
+        <!-- Code Editor Card -->
+        <div class="editor-card glass-card">
+          <div class="editor-header">
+            <div class="window-dots">
+              <span class="w-dot r"></span>
+              <span class="w-dot y"></span>
+              <span class="w-dot g"></span>
+            </div>
+            <span id="editor-filename">main.py</span>
+          </div>
+          <textarea
+            id="code-editor"
+            class="code-textarea"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+          ></textarea>
+          <div id="symbol-bar" class="symbol-bar">
+            <button type="button" class="sym-btn sql-key" data-sym="*">*</button>
+            <button type="button" class="sym-btn sql-key" data-sym=",">,</button>
+            <button type="button" class="sym-btn sql-key" data-sym=".">.</button>
+            <button type="button" class="sym-btn" data-sym="  ">TAB</button>
+            <button type="button" class="sym-btn" data-sym="(">(</button>
+            <button type="button" class="sym-btn" data-sym=")">)</button>
+            <button type="button" class="sym-btn" data-sym="{">{</button>
+            <button type="button" class="sym-btn" data-sym="}">}</button>
+            <button type="button" class="sym-btn" data-sym="[">[</button>
+            <button type="button" class="sym-btn" data-sym="]">]</button>
+            <button type="button" class="sym-btn" data-sym=";">;</button>
+            <button type="button" class="sym-btn" data-sym=":">:</button>
+            <button type="button" class="sym-btn" data-sym="=">=</button>
+            <button type="button" class="sym-btn" data-sym='"'>"</button>
+            <button type="button" class="sym-btn" data-sym="'">'</button>
+            <button type="button" class="sym-btn" data-sym="<">&lt;</button>
+            <button type="button" class="sym-btn" data-sym=">">&gt;</button>
+            <button type="button" class="sym-btn" data-sym="$">$</button>
+          </div>
+        </div>
+
+        <!-- Result Card -->
+        <div class="output-card glass-card">
+          <div class="output-header">
+            <span id="output-title" class="output-title">Execution Result</span>
+            <span id="output-meta" class="output-meta">Ready</span>
+          </div>
+          <div id="console-output" class="console-output" aria-live="polite"></div>
+          <iframe title="HTML preview" id="preview-iframe" class="preview-iframe hidden" sandbox="allow-scripts"></iframe>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Quick-Switch Navigation Dock -->
+    <nav class="bottom-dock glass-panel" aria-label="Lab Switcher">
+      <button type="button" class="dock-item active" data-nav="home">
+        <svg class="dock-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M3 10 12 3l9 7v10H14v-6h-4v6H3z"/></svg>
+        <span data-i18n="dockHome">Home</span>
+      </button>
+      <button type="button" class="dock-item" data-nav="python">
+        <img class="lab-logo" src="assets/logos/python.svg" alt="" />
+        <span>Python</span>
+      </button>
+      <button type="button" class="dock-item" data-nav="html">
+        <img class="lab-logo" src="assets/logos/html.svg" alt="" />
+        <span>HTML</span>
+      </button>
+      <button type="button" class="dock-item" data-nav="css">
+        <img class="lab-logo" src="assets/logos/css.svg" alt="" />
+        <span>CSS</span>
+      </button>
+      <button type="button" class="dock-item" data-nav="php">
+        <img class="lab-logo" src="assets/logos/php.svg" alt="" />
+        <span>PHP</span>
+      </button>
+      <button type="button" class="dock-item" data-nav="pascal">
+        <img class="lab-logo" src="assets/logos/pascal.svg" alt="" />
+        <span>Pascal</span>
+      </button>
+      <button type="button" class="dock-item" data-nav="sql">
+        <img class="lab-logo" src="assets/logos/sql.svg" alt="" />
+        <span>SQL</span>
+      </button>
+    </nav>
+  </section>
+
+  <div id="save-warning" role="alert" class="hidden"></div>
+  <!-- MODAL: PROGRAM INPUT (Python input() / Pascal readln()) -->
+  <div id="input-modal" class="modal-backdrop">
+    <div class="modal-box glass-panel">
+      <h3 class="modal-title" data-i18n="inputTitle">Program Input Required</h3>
+      <p id="input-modal-prompt" class="modal-sub">Enter value:</p>
+      <input type="text" id="input-modal-field" class="glass-input" autocomplete="off" />
+      <div class="modal-actions">
+        <button type="button" id="input-modal-cancel" class="btn-secondary" data-i18n="inputCancel">Cancel</button>
+        <button type="button" id="input-modal-submit" class="btn-primary" style="flex:1;" data-i18n="inputSubmit">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT USERNAME -->
+  <div id="edit-name-modal" class="modal-backdrop">
+    <div class="modal-box glass-panel">
+      <h3 class="modal-title" data-i18n="editNameTitle">Update Username</h3>
+      <p class="modal-sub" data-i18n="editNameDesc">Change the name displayed in your personalized greeting.</p>
+      <input type="text" id="edit-name-field" class="glass-input" maxlength="28" autocomplete="off" />
+      <div id="edit-name-error" class="error-msg"></div>
+      <div class="modal-actions">
+        <button type="button" id="edit-name-cancel" class="btn-secondary" data-i18n="cancelBtn">Cancel</button>
+        <button type="button" id="edit-name-save" class="btn-primary" style="flex:1;" data-i18n="saveNameBtn">Save Name</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+Android 9, API 28, x86
+release28 booted
+9
+x86
+  Current WebView package (name, version): (com.android.webview, 66.0.3359.158)
+dc5d70d3c727d7fef73872f566f79a97372471cd769295c45c46366fd8176a8f  ND-ICT-HUB-1.1.0.apk
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.ndicthub.app/.MainActivity }
+Status: ok
+Activity: com.ndicthub.app/.MainActivity
+ThisTime: 11202
+TotalTime: 11202
+WaitTime: 12865
+Complete
+  mCurrentFocus=Window{8b40ff3 u0 Application Not Responding: com.android.systemui}
+  mFocusedApp=AppWindowToken{877cdf3 token=Token{c64f862 ActivityRecord{b219b2d u0 com.ndicthub.app/.MainActivity t8}}}
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    versionCode=2 minSdk=21 targetSdk=34
+    versionName=1.1.0
+    dataDir=/data/user/0/com.ndicthub.app
+done
+
+Android 14, API 34, x86_64
+release34 booted
+14
+x86_64
+  Current WebView package (name, version): (com.android.webview, 113.0.5672.136)
+dc5d70d3c727d7fef73872f566f79a97372471cd769295c45c46366fd8176a8f  ND-ICT-HUB-1.1.0.apk
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.ndicthub.app/.MainActivity }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: com.ndicthub.app/.MainActivity
+WaitTime: 26847
+Complete
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    versionCode=2 minSdk=21 targetSdk=34
+    versionName=1.1.0
+    dataDir=/data/user/0/com.ndicthub.app
+done
+
+Selected observations from the emulators
+12-18 11:04:57.837  1811  1852 I ActivityManager: Displayed com.ndicthub.app/.MainActivity: +11s202ms
+12-18 11:07:13.216  2063  2082 I ActivityTaskManager: Displayed com.ndicthub.app/.MainActivity for user 0: +49s341ms
+12-18 11:08:17.674  2063  2063 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-18 11:08:17.674  2063  2063 E AndroidRuntime: java.lang.IllegalStateException: Lost network stack. This is not the root cause of any issue, it is a side effect of a crash that happened earlier. Earlier logs should point to the actual issue.
+12-18 11:13:43.974  3813  3830 I ActivityTaskManager: Displayed com.ndicthub.app/.MainActivity for user 0: +57s897ms
+12-18 11:15:26.326  4741  4741 W NDICTHub: WebView renderer stopped
+12-18 11:15:27.372  3813  4688 I ActivityManager: Process com.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:0 (pid 4980) has died: cch CACC
+12-18 11:15:26.302  4741  4741 E chromium: [ERROR:aw_browser_terminator.cc(156)] Renderer process (4980) crash detected (code 5).
+12-18 11:15:36.737  3813  3853 I ActivityManager: Start proc 5518:com.android.webview:sandboxed_process1:org.chromium.content.app.SandboxedProcessService1:1/u0i2 for  {com.ndicthub.app/org.chromium.content.app.SandboxedProcessService1:1}

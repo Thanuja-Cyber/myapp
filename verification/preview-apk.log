@@ -1,0 +1,21 @@
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=ND ICT HUB Preview, OU=Local Testing
+Signer #1 certificate SHA-256 digest: bad31d3205891f03f289ea851706eea27e3c477ac189803a586f8b6165034ab1
+Signer #1 certificate SHA-1 digest: 19f2923c2a05afc115332e75cde4d664f13d9187
+Signer #1 certificate MD5 digest: fcf2aea06b2f6e42ad586bf03eef844a
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 23b6c897de25e0a62a3dfe5dbd08254f601bf414d27014948bb7a83b672c7784
+Signer #1 public key SHA-1 digest: ef8661ad7a57ffc353214d225f569954189eb9b4
+Signer #1 public key MD5 digest: 7a95dc2c60b4443aee21992bc48c8b69
+WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+
+Package, alignment, signatures, ZIP, assets and manifest checks passed
+4048fe0b259de7a5fdeb3813bfd1b17d9a03840f896d14a019a101d7da01589c ND-ICT-HUB-1.2.0-preview.apk
